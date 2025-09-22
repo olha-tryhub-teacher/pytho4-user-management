@@ -19,19 +19,4 @@ def get_db():
 
 
 # Ендпоінти FastAPI
-@app.post("/create_user")
-def create_user_endpoint(user: UserCreate, db: Session = Depends(get_db)):
-    return create_user(db, user)
 
-
-@app.get("/users/{user_id}")
-def read_user(user_id: int, db: Session = Depends(get_db)):
-    user = get_user(db, user_id)
-    if user is None:
-        raise HTTPException(status_code=404, detail="User not found")
-    return user
-
-
-@app.get("/users")
-def read_users(db: Session = Depends(get_db)):
-    return get_all_users(db)
